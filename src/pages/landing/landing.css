@@ -1150,6 +1150,36 @@ button:hover {
   }
 }
 
+/* ===== AfriCAD Landing Mobile Width Correction ===== */
+.canonical-showroom,
+.canonical-showroom *,
+.showroom-primary-flagship .ecosystem-service-card-primary{
+  box-sizing:border-box;
+}
+.canonical-showroom{
+  max-width:100%;
+}
+.ecosystem-showroom-groups,
+.showroom-primary-flagship,
+.showroom-primary-flagship .ecosystem-service-card-primary{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+.showroom-primary-flagship .ecosystem-service-card-primary .ecosystem-service-tagline{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+  .canonical-showroom{
+    width:calc(100% - 24px);
+  }
+  .showroom-primary-flagship .ecosystem-service-card-primary{
+    width:100%;
+    padding:24px 18px;
+  }
+}
+
 /* ===== AfriCAD Product Overview Page ===== */
 .africad-overview-page{
   min-height: 100vh;
