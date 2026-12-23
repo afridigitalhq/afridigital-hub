@@ -1,5 +1,6 @@
 export default function EcosystemMarquee() {
   const items = [
+    "📐 AfriCAD (Under Development)",
     "🤖 AfriAI WhatsApp Business",
     "🛒 AfriCommerce",
     "📹 AfriCCTV",

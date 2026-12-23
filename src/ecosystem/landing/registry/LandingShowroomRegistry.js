@@ -1,15 +1,23 @@
 const LandingShowroomRegistry = Object.freeze({
   primaryFlagship: Object.freeze({
-    id: "afriaiwhatsappbusiness",
-    name: "AfriAI WhatsApp Business",
-    tagline: "Grow your business on WhatsApp with AI-powered customer conversations, instant replies, and smart automation.",
+    id: "africad",
+    name: "AfriCAD",
+    tagline: "A standalone engineering CAD platform for connected 2D/3D design and engineering documentation.",
     tier: "PRIMARY_FLAGSHIP",
     flagship: true,
     primary: true,
-    status: "ACTIVE"
+    status: "UNDER_DEVELOPMENT",
+    badge: "UNDER DEVELOPMENT"
   }),
 
   flagship: Object.freeze([
+    {
+      id: "afriaiwhatsappbusiness",
+      name: "AfriAI WhatsApp Business",
+      tagline: "Grow your business on WhatsApp with AI-powered customer conversations, instant replies, and smart automation.",
+      tier: "FLAGSHIP",
+      status: "ACTIVE"
+    },
     {
       id: "africommerce",
       name: "AfriCommerce",

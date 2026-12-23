@@ -1,12 +1,16 @@
+import { useNavigate } from "react-router-dom";
 import LandingShowroomRegistry from "../../registry/LandingShowroomRegistry";
 import afriaiWhatsappBusinessIcon from "../../../../assets/images/afriai-whatsapp-business.png";
 
 const PRODUCT_ICONS = Object.freeze({
   afriaiwhatsappbusiness: afriaiWhatsappBusinessIcon,
+  africad: "📐",
   africommerce: "🛒",
+  afridesign: "🎨",
   africctv: "📹",
   afrieducation: "🎓",
   afrisports: "⚽",
+  afriforex: "📈",
   afriboost: "🚀",
   afriwork: "💼",
   afritracker: "📍",
@@ -14,18 +18,33 @@ const PRODUCT_ICONS = Object.freeze({
   afrilove: "❤️"
 });
 
+const PRODUCT_LINKS = Object.freeze({
+  africad: "/products/africad"
+});
+
 function ProductCard({ product, primary = false }) {
+  const navigate = useNavigate();
+  const link = PRODUCT_LINKS[product.id];
+  const icon = PRODUCT_ICONS[product.id] || "✦";
+  const isClickable = Boolean(link);
+
   return (
-    <article className={
-      primary
-        ? "ecosystem-service-card ecosystem-service-card-primary"
-        : "ecosystem-service-card"
-    }>
+    <article
+      className={[
+        "ecosystem-service-card",
+        primary ? "ecosystem-service-card-primary" : "",
+        isClickable ? "ecosystem-service-card-clickable" : ""
+      ].filter(Boolean).join(" ")}
+      role={isClickable ? "button" : undefined}
+      tabIndex={isClickable ? 0 : undefined}
+      onClick={isClickable ? () => navigate(link) : undefined}
+      onKeyDown={isClickable ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(link); } } : undefined}
+    >
       <div className="ecosystem-service-icon">
         {product.id === "afriaiwhatsappbusiness" ? (
-          <img src={PRODUCT_ICONS[product.id]} alt="AfriAI WhatsApp Business" />
+          <img src={icon} alt={product.name} />
         ) : (
-          PRODUCT_ICONS[product.id] || "✦"
+          icon
         )}
       </div>
 
@@ -34,6 +53,7 @@ function ProductCard({ product, primary = false }) {
           ? "afriai-whatsapp-business-card-content"
           : undefined
       }>
+        {product.badge && <span className="ecosystem-product-badge">{product.badge}</span>}
         <h3>{product.name}</h3>
 
         {product.tagline && (
@@ -41,6 +61,7 @@ function ProductCard({ product, primary = false }) {
             {product.tagline}
           </p>
         )}
+        {isClickable && <p className="ecosystem-product-cta">View product overview →</p>}
       </div>
     </article>
   );

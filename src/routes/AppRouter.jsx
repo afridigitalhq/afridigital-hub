@@ -10,6 +10,7 @@ import GlobalExperienceShell from "../core/layout/global-shell/GlobalExperienceS
 import LandingFooter from "../pages/landing/footer/LandingFooter";
 import AdminHome from "../pages/admin/AdminHome";
 import CommerceRouter from "../pages/apps/commerce/routes/CommerceRouter";
+import AfriCADOverview from "../pages/landing/products/AfriCADOverview";
 
 // TEMP AUTH MOCK (we will replace with real authService later)
 const getUserRole = () => {
@@ -31,6 +32,9 @@ export default function AppRouter() {
 
         {/* 🌍 LANDING */}
         <Route path="/" element={<Landing />} />
+
+        {/* 📐 PRODUCT OVERVIEWS */}
+        <Route path="/products/africad" element={<AfriCADOverview />} />
 
         {/* 🛒 COMMERCE APP */}
         <Route path="/commerce/*" element={<CommerceRouter />} />

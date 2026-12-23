@@ -4,6 +4,7 @@ import afriaiWhatsappBusinessIcon from "../../../../assets/images/afriai-whatsap
 
 const PRODUCT_ICONS = Object.freeze({
   afriaiwhatsappbusiness: afriaiWhatsappBusinessIcon,
+  africad: "📐",
   africommerce: "🛒",
   afridesign: "🎨",
   africctv: "📹",
@@ -20,33 +21,23 @@ const PRODUCT_ICONS = Object.freeze({
 function UserHomeProductCard({ product, primary = false }) {
   const navigate = useNavigate();
   const icon = PRODUCT_ICONS[product.id] || "✦";
+  const route = product.id === "africctv" ? "/user/africctv"
+    : product.id === "afrisports" ? "/user/sports"
+    : product.id === "afriforex" ? "/user/forex"
+    : product.id === "africad" ? "/products/africad"
+    : null;
 
   return (
     <article
-      onClick={() => {
-        if (product.id === "africctv") navigate("/user/africctv");
-        if (product.id === "afrisports") navigate("/user/sports");
-        if (product.id === "afriforex") navigate("/user/forex");
-      }}
-      role={
-        product.id === "africctv" ||
-        product.id === "afrisports" ||
-        product.id === "afriforex"
-          ? "button"
-          : undefined
-      }
-      tabIndex={
-        product.id === "africctv" ||
-        product.id === "afrisports" ||
-        product.id === "afriforex"
-          ? 0
-          : undefined
-      }
-      className={
-        primary
-          ? "user-home-product-card user-home-product-card-primary"
-          : "user-home-product-card"
-      }
+      onClick={route ? () => navigate(route) : undefined}
+      role={route ? "button" : undefined}
+      tabIndex={route ? 0 : undefined}
+      onKeyDown={route ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(route); } } : undefined}
+      className={[
+        "user-home-product-card",
+        primary ? "user-home-product-card-primary" : "",
+        route ? "user-home-product-card-clickable" : ""
+      ].filter(Boolean).join(" ")}
     >
       <div className="user-home-product-icon">
         {product.id === "afriaiwhatsappbusiness" ? (
@@ -56,9 +47,11 @@ function UserHomeProductCard({ product, primary = false }) {
         )}
       </div>
 
+      {product.badge && <span className="user-home-product-badge">{product.badge}</span>}
       <h4>{product.name}</h4>
 
       {product.tagline && <p>{product.tagline}</p>}
+      {route && <p className="user-home-product-link">View overview →</p>}
     </article>
   );
 }
