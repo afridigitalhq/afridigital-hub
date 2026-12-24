@@ -10,6 +10,16 @@ const LandingShowroomRegistry = Object.freeze({
     badge: "UNDER DEVELOPMENT"
   }),
 
+  a2aServices: Object.freeze({
+    id: "afridigitala2a",
+    name: "AfriDigital A2A Services",
+    tagline: "Explore AfriDigital's agent-to-agent service catalog and discover individual A2A agents and their frontend capability states.",
+    tier: "PRIMARY_FLAGSHIP",
+    flagship: true,
+    status: "FRONTEND_DISCOVERY",
+    badge: "A2A SERVICES"
+  }),
+
   flagship: Object.freeze([
     {
       id: "afriaiwhatsappbusiness",

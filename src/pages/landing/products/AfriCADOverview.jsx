@@ -108,6 +108,30 @@ export default function AfriCADOverview() {
               will be shared here on AfriDigital.
             </p>
           </section>
+
+          <section className="africad-section">
+            <h2>Explore AfriDigital A2A Services</h2>
+            <p>
+              Discover AfriDigital's agent-to-agent service catalog and the individual A2A agents represented in the
+              frontend registry.
+            </p>
+            <div className="africad-overview-actions">
+              <button
+                type="button"
+                className="cta-primary"
+                onClick={() => navigate("/products/a2a-services")}
+              >
+                Explore AfriDigital A2A Services →
+              </button>
+              <button
+                type="button"
+                className="cta-secondary"
+                onClick={() => navigate("/")}
+              >
+                ← Back to AfriDigital
+              </button>
+            </div>
+          </section>
         </div>
 
         <LandingFooter />

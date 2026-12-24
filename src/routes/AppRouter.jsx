@@ -11,6 +11,7 @@ import LandingFooter from "../pages/landing/footer/LandingFooter";
 import AdminHome from "../pages/admin/AdminHome";
 import CommerceRouter from "../pages/apps/commerce/routes/CommerceRouter";
 import AfriCADOverview from "../pages/landing/products/AfriCADOverview";
+import AfriDigitalA2AOverview from "../pages/landing/products/AfriDigitalA2AOverview";
 
 // TEMP AUTH MOCK (we will replace with real authService later)
 const getUserRole = () => {
@@ -35,6 +36,7 @@ export default function AppRouter() {
 
         {/* 📐 PRODUCT OVERVIEWS */}
         <Route path="/products/africad" element={<AfriCADOverview />} />
+        <Route path="/products/a2a-services" element={<AfriDigitalA2AOverview />} />
 
         {/* 🛒 COMMERCE APP */}
         <Route path="/commerce/*" element={<CommerceRouter />} />

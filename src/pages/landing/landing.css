@@ -1324,3 +1324,112 @@ button:hover {
   .africad-hero-icon{ width: 76px; height: 76px; flex-basis: 76px; font-size: 42px; }
   .africad-section{ padding: 22px 18px; }
 }
+
+/* ===== AfriDigital A2A Services Showcase ===== */
+.showroom-primary-flagship .ecosystem-service-card-primary + .ecosystem-service-card-primary{
+  margin-top: 20px;
+}
+.ecosystem-service-card-a2a .ecosystem-product-badge{
+  color: #dbeafe;
+  background: rgba(24,119,242,.28);
+  border-color: rgba(147,197,253,.75);
+}
+.africad-overview-actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.africad-overview-actions .cta-primary,
+.africad-overview-actions .cta-secondary{
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.africad-overview-actions .cta-primary:focus-visible,
+.africad-overview-actions .cta-secondary:focus-visible,
+.africad-back-link:focus-visible{
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.a2a-agent-discovery-grid{
+  margin-top: 20px;
+}
+.a2a-agent-discovery-card{
+  min-height: 220px;
+  padding: 20px 16px;
+  justify-content: flex-start;
+  background: linear-gradient(145deg, rgba(24,119,242,.30), rgba(18,55,115,.42));
+  border: 1px solid var(--afri-primary-border);
+  cursor: pointer;
+}
+.a2a-agent-discovery-card .ecosystem-service-icon{
+  font-size: 44px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.a2a-agent-discovery-card .ecosystem-product-badge{
+  margin-bottom: 10px;
+  font-size: .66rem;
+}
+.a2a-agent-discovery-card h3{
+  font-size: 1.18rem;
+}
+.a2a-agent-discovery-card .ecosystem-service-tagline{
+  font-size: .92rem;
+  line-height: 1.55;
+}
+.a2a-agent-discovery-card .ecosystem-product-cta{
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: .86rem;
+}
+.a2a-agent-discovery-card-active{
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 1px rgba(147,197,253,.6), 0 18px 45px rgba(24,119,242,.30);
+}
+.a2a-agent-discovery-card:focus-visible{
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+.a2a-agent-detail-panel{
+  margin-top: 20px;
+}
+.a2a-agent-detail-head{
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.a2a-agent-detail-icon{
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.18);
+}
+.a2a-agent-detail-head h2{
+  margin: 4px 0 8px;
+}
+.a2a-detail-subpanel h3{
+  margin: 0 0 12px;
+}
+.a2a-detail-subpanel .africad-list{
+  font-size: .95rem;
+}
+@media(max-width:600px){
+  .a2a-agent-detail-head{
+    flex-direction: column;
+    gap: 12px;
+  }
+  .africad-overview-actions .cta-primary,
+  .africad-overview-actions .cta-secondary{
+    width: 100%;
+    text-align: center;
+  }
+}
